@@ -171,6 +171,23 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14px;text-align:center}
 .toast.on{transform:translate(-50%,0)}
 @media(max-width:1060px){.studio{grid-template-columns:1fr}.studio .stagewrap{order:-1}.hg{grid-template-columns:1fr;text-align:start}.hstage{order:-1;max-width:420px;margin:0 auto}.hero{padding-top:90px}.steps,.pgrid{grid-template-columns:1fr}.links{display:none}.stats{gap:22px}.chip{display:none}}
 @media(max-width:560px){section{padding:76px 0}#studio{border-radius:28px 28px 0 0;padding:70px 0}.wrap{width:calc(100% - 28px)}.stagewrap{padding:10px;border-radius:24px}.btn{padding:14px 22px}.hero{padding-bottom:40px}}
+.mo{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;padding:16px;overflow:auto;animation:fade .3s}
+.mo[hidden]{display:none}@keyframes fade{from{opacity:0}}
+.mc{width:min(440px,100%);max-height:94vh;overflow:auto;background:#17171b;color:#fff;border:1px solid #2b2b33;border-radius:28px;padding:28px;animation:pop .5s var(--ease);position:relative}
+.mc h3{font-size:24px;letter-spacing:-.02em;margin-bottom:6px}.mc p.s{color:#9b9ba3;font-size:14px;margin-bottom:16px}
+.mc input,.mc textarea{width:100%;background:#202026;border:1px solid #34343d;border-radius:14px;padding:13px 15px;font-size:15px;outline:none;margin-bottom:10px;resize:none}
+.mc input:focus,.mc textarea:focus{border-color:var(--acc)}
+.mc label{display:block;font-size:12px;color:#8b8b95;margin:4px 0 6px;font-weight:600}
+.mc .btn{width:100%;margin-top:6px}.mc .btn+.btn{margin-top:8px}
+.mc .x{position:absolute;top:14px;inset-inline-end:14px;width:34px;height:34px;border-radius:50%;background:#26262c;font-size:18px;line-height:1}
+.mc .sum{background:#202026;border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:14px;display:flex;justify-content:space-between;gap:10px}
+.mc .er{color:#ff7a6b;font-size:13px;min-height:18px;margin-bottom:4px}
+.mc .big{display:flex;justify-content:center;margin:6px 0 12px}.mc .oid{text-align:center;font-size:30px;font-weight:800;letter-spacing:.04em;margin:6px 0 12px;font-variant-numeric:tabular-nums}
+.mc .lk{background:#202026;border-radius:14px;padding:12px 14px;font-size:13px;word-break:break-all;direction:ltr;text-align:left;margin-bottom:10px;color:#cfcfd6}
+.mc .tx{text-align:center;color:#c9c9d0;font-size:15px;margin-bottom:14px}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid #ffffff55;border-top-color:#fff;animation:sp .7s linear infinite;display:inline-block}@keyframes sp{to{transform:rotate(360deg)}}
+.banner{background:linear-gradient(135deg,#2a1d19,#1d1a2b);border:1px solid #3a2c28;border-radius:16px;padding:12px 16px;font-size:14px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.banner[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -237,6 +254,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14px;text-align:center}
     </div>
 
     <div class="stagewrap">
+      <div class="banner" id="banner" hidden></div>
       <div class="stagebar">
         <div class="seg" id="sideSeg"><button data-s="front" class="on" data-i="front_s"></button><button data-s="back" data-i="back_s"></button></div>
         <div class="ib"><button id="undo" title="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button><button id="redo" title="Redo"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H9a5 5 0 0 0 0 10h3"/></svg></button><button id="dl" title="Download"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></button></div>
@@ -253,6 +271,8 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14px;text-align:center}
       <div>
         <div class="total"><span id="tl"></span><b id="tp"></b></div>
         <button class="btn wa" id="order"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg><span data-i="order"></span></button>
+        <button class="btn acc" id="share"></button>
+        <button class="btn ghost" id="wa2" style="background:#202026;color:#fff;box-shadow:none" data-i="wa2"></button>
         <button class="btn ghost" id="dl2" style="background:#202026;color:#fff;box-shadow:none" data-i="dlm"></button>
         <p class="note" data-i="note"></p>
       </div>
@@ -274,6 +294,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14px;text-align:center}
   <h2 data-i="fin_t"></h2><a class="btn acc" href="#studio" data-i="start"></a>
 </div></div></section>
 <footer><div class="wrap"><span data-i="foot"></span></div></footer>
+<div class="mo" id="mo" hidden><div class="mc" id="mc"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -283,7 +304,7 @@ const CONFIG={brand:{ar:'تشكيل',en:'Tashkeel'},whatsapp:'201211487951',curr
   {id:'classic',price:350,bw:190,name:{ar:'كلاسيك',en:'Classic Tee'},desc:{ar:'قطن ١٠٠٪ ١٨٠ جرام، قصة مظبوطة',en:'100% cotton, 180gsm, true fit'}},
   {id:'oversized',price:420,bw:218,name:{ar:'أوفر سايز',en:'Oversized Tee'},desc:{ar:'قصة واسعة وكتف نازل',en:'Relaxed fit, dropped shoulder'}},
   {id:'heavy',price:480,bw:200,name:{ar:'هيفي ويت',en:'Heavyweight Tee'},desc:{ar:'قطن تقيل ٢٤٠ جرام',en:'Thick 240gsm cotton'}}],
- backPrint:60,discounts:[[12,.15],[6,.1]],
+ commission:10,backPrint:60,discounts:[[12,.15],[6,.1]],
  colors:[['#f1f1ef','White','أبيض'],['#16161a','Black','أسود'],['#222c4a','Navy','كحلي'],['#d9c8a6','Sand','رملي'],['#4d5442','Olive','زيتي'],['#b3262e','Red','أحمر'],['#8fb8e0','Sky','سماوي'],['#e9b5c2','Rose','وردي']],
  sizes:['S','M','L','XL','XXL']};
 const T={
@@ -310,6 +331,20 @@ hint0:'Drag to move. Use the handles to scale and rotate.',hint1:'Upload an imag
 disc:'Bulk discount',backx:'Back print',ordered:'WhatsApp opened with your order',dled:'Mockup saved',
 q:[['What do you print with?','DTF or screen print depending on quantity. Wash-proof, colors stay put.'],['What image quality do I need?','Bigger is better. A transparent PNG gives the cleanest result.'],['How long is delivery?','Usually 3 to 5 working days after the design is confirmed.'],['Can I change it after sending?','Of course. We review the design with you on WhatsApp before printing.'],['Is there a minimum order?','No, one piece is fine. Bulk discount starts at 6.']]}};
 
+Object.assign(T.ar,{order:'اطلب دلوقتي',wa2:'أو اطلب مباشرة على واتساب',share:'شارك تصميمك واكسب {c}%',
+ord_t:'بيانات الطلب',f_name:'الاسم',f_phone:'رقم الموبايل (واتساب)',f_city:'المحافظة / المدينة',f_addr:'العنوان بالتفصيل',f_notes:'ملاحظات (اختياري)',submit:'ابعت الطلب',
+ok_t:'وصلنا طلبك',ok_p:'رقم طلبك',ok_s:'هنكلمك على واتساب خلال ساعات لتأكيد التصميم والدفع.',ok_wa:'أكّد على واتساب',ok_dl:'ملحوظة: التصميم مرفعش بالكامل، نزّل الصورة وابعتها لنا على واتساب.',
+err_t:'مقدرناش نسجل الطلب',err_s:'مفيش مشكلة. ابعت الطلب بالتفاصيل كاملة على واتساب وهنتابع معاك فورًا.',err_wa:'ابعت الطلب على واتساب',retry:'جرب تاني',close:'قفل',
+need_design:'ضيف تصميم الأول',bad_phone:'اكتب رقم موبايل صحيح',bad_name:'اكتب اسمك',
+sh_t:'شارك تصميمك واكسب',sh_p:'اعمل لينك لتصميمك. أي حد يطلب التصميم ده من اللينك بتاخد {c}% من قيمة الطلب.',sh_name:'اسمك (اختياري)',sh_phone:'واتساب بتاعك (عشان نحولك العمولة)',sh_make:'اعمل اللينك',sh_done:'لينك تصميمك جاهز',sh_copy:'انسخ اللينك',sh_wa:'ابعته على واتساب',sh_copied:'اتنسخ',sh_msg:'شوف التصميم اللي عملته على تشكيل:',sh_note:'العمولة بتتحسب على الأوردرات اللي بتيجي من اللينك ده بالتصميم زي ما هو.',sh_err:'معرفناش نحفظ التصميم، جرب تاني.',
+ban:'ده تصميم {n}. اطلبه زي ما هو أو عدّل عليه وخليه بتاعك.',ban_anon:'مصمم على تشكيل'});
+Object.assign(T.en,{order:'Place order',wa2:'or order directly on WhatsApp',share:'Share your design, earn {c}%',
+ord_t:'Order details',f_name:'Name',f_phone:'Mobile (WhatsApp)',f_city:'City',f_addr:'Full address',f_notes:'Notes (optional)',submit:'Send order',
+ok_t:'We got your order',ok_p:'Your order number',ok_s:'We will message you on WhatsApp within hours to confirm the design and payment.',ok_wa:'Confirm on WhatsApp',ok_dl:'Note: the design did not fully upload. Download the mockup and send it to us on WhatsApp.',
+err_t:'We could not save the order',err_s:'No problem. Send the full order on WhatsApp and we will follow up right away.',err_wa:'Send order on WhatsApp',retry:'Try again',close:'Close',
+need_design:'Add a design first',bad_phone:'Enter a valid mobile number',bad_name:'Enter your name',
+sh_t:'Share your design, earn',sh_p:'Create a link for your design. Whenever someone orders it from your link, you earn {c}% of the order.',sh_name:'Your name (optional)',sh_phone:'Your WhatsApp (so we can pay you)',sh_make:'Create link',sh_done:'Your design link is ready',sh_copy:'Copy link',sh_wa:'Send on WhatsApp',sh_copied:'Copied',sh_msg:'Check out the design I made on Tashkeel:',sh_note:'Commission applies to orders that come through this link with the design unchanged.',sh_err:'We could not save the design. Try again.',
+ban:'This is a design by {n}. Order it as is, or tweak it and make it yours.',ban_anon:'a Tashkeel designer'});
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let lang=localStorage.getItem('tk_lang')||'ar';
 const W=600,H=700,CX=300,PA={x:175,y:128,w:250,h:400};
@@ -468,11 +503,89 @@ function mock(){const out=document.createElement('canvas'),both=S.objs.back.leng
  c.fillStyle='#111';c.font='700 34px Inter,sans-serif';c.textAlign='left';c.fillText(CONFIG.brand.en+' · '+calc().p.name.en,40,1360);return out}
 function download(){mock().toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tashkeel-design.png';a.click();toast(T[lang].dled)})}
 $('#dl').onclick=download;$('#dl2').onclick=download;
-$('#order').onclick=()=>{const c=calc(),L=lang,col=CONFIG.colors.find(x=>x[0]===S.color);
+function waText(extra){const c=calc(),L=lang,col=CONFIG.colors.find(x=>x[0]===S.color);
  const lines=L==='ar'?[`أهلاً ${CONFIG.brand.ar}! عايز أطلب تيشيرت بتصميم خاص:`,`• التيشيرت: ${c.p.name.ar}`,`• اللون: ${col[2]}`,`• المقاس: ${S.size}`,`• الكمية: ${S.qty}`,`• عناصر التصميم: قدام ${S.objs.front.length}${S.objs.back.length?` / ورا ${S.objs.back.length}`:''}`,`• الإجمالي: ${money(c.total)}`,'(هبعت صورة التصميم في الشات)']
  :[`Hi ${CONFIG.brand.en}! I'd like to order a custom tee:`,`• Tee: ${c.p.name.en}`,`• Color: ${col[1]}`,`• Size: ${S.size}`,`• Qty: ${S.qty}`,`• Design items: front ${S.objs.front.length}${S.objs.back.length?` / back ${S.objs.back.length}`:''}`,`• Total: ${money(c.total)}`,'(I will send the mockup image in this chat)'];
- window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`,'_blank');toast(T[L].ordered)};
+ if(extra)lines.push(...extra);if(S.dcache)lines.push(location.origin+'/?d='+S.dcache.id);return lines.join('\n')}
+function waDirect(extra){window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(waText(extra))}`,'_blank');toast(T[lang].ordered)}
+$('#wa2').onclick=()=>waDirect();
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
+
+
+/* ============ backend: orders, shares, affiliate ============ */
+const IMGKEY={};const KEYURL={};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const tr=k=>T[lang][k];
+async function post(url,data){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||('http '+r.status));return j}
+function rnd(n){const a='abcdefghjkmnpqrstuvwxyz23456789';let s='';const b=crypto.getRandomValues(new Uint8Array(n));for(const x of b)s+=a[x%a.length];return s}
+function designer(){let c=localStorage.getItem('tk_code');if(!c){c=rnd(10);localStorage.setItem('tk_code',c)}return{code:c,name:localStorage.getItem('tk_name')||'',phone:localStorage.getItem('tk_phone')||''}}
+function encodeImg(src){const c=document.createElement('canvas');let k=1;for(let i=0;i<7;i++){c.width=Math.max(8,Math.round(src.width*k));c.height=Math.max(8,Math.round(src.height*k));const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);let d=c.toDataURL('image/png');if(d.length<4.0e6)return d;d=c.toDataURL('image/webp',.9);if(d.startsWith('data:image/webp')&&d.length<4.0e6)return d;k*=.72}throw new Error('image too large')}
+const allObjs=()=>[...S.objs.front,...S.objs.back];
+async function uploadAll(){const keys=[...new Set(allObjs().filter(o=>o.type==='img').map(o=>o.key))];await Promise.all(keys.map(async k=>{if(KEYURL[k])return;let err;for(let i=0;i<2;i++){try{const r=await post('/api/upload',{data:encodeImg(IMGS[k])});KEYURL[k]=r.url;return}catch(e){err=e;await sleep(500)}}throw err}))}
+function ser(arr){return arr.map(o=>{const c={...o};delete c.id;if(c.type==='img'){c.src=KEYURL[c.key]||('pending:'+c.key);delete c.key}return c})}
+const canon=()=>JSON.stringify({f:ser(S.objs.front),b:ser(S.objs.back)});
+function thumbData(){const m=mock(),k=Math.min(1,900/m.width),c=document.createElement('canvas');c.width=Math.round(m.width*k);c.height=Math.round(m.height*k);const x=c.getContext('2d');x.drawImage(m,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}
+async function ensureDesign(){await uploadAll();const dz=designer(),key=canon()+'|'+S.product+'|'+S.color+'|'+dz.name+dz.phone;if(S.dcache&&S.dcache.key===key)return S.dcache.id;
+ const r=await post('/api/design',{product:S.product,color:S.color,objs:{front:ser(S.objs.front),back:ser(S.objs.back)},thumb:thumbData(),designer:dz});S.dcache={key,id:r.id};return r.id}
+async function restoreDesign(d){const load=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src});
+ const out={front:[],back:[]};for(const side of['front','back'])for(const o of d.objs[side]||[]){const c={...o,id:uid++};if(c.type==='img'){const im=await load(c.src);const key='i'+uid++;IMGS[key]=im;KEYURL[key]=c.src;c.key=key;delete c.src}out[side].push(c)}
+ S.objs=out;S.product=d.product;S.color=d.color;S.sel=null;S.side='front';S.dcache=null;hist=[];hi=-1;$$('#sideSeg button').forEach(x=>x.classList.toggle('on',x.dataset.s==='front'));buildOpts();ui();draw();commit()}
+async function loadShared(){const id=new URLSearchParams(location.search).get('d');if(!/^[a-z0-9]{6,16}$/.test(id||''))return;
+ try{const r=await fetch('/api/design?id='+id);if(!r.ok)throw 0;const d=await r.json();await restoreDesign(d);S.refId=id;S.loadedCanon=canon();
+  const b=$('#banner');b.hidden=false;b.textContent='✦ '+tr('ban').replace('{n}',d.designerName||tr('ban_anon'));setTimeout(()=>$('#studio').scrollIntoView({behavior:'smooth'}),400)}catch(e){toast(lang==='ar'?'لينك التصميم مش شغال':'This design link is not available')}}
+async function loadSettings(){try{const r=await fetch('/api/settings');if(!r.ok)return;const s=await r.json();if(s.whatsapp)CONFIG.whatsapp=s.whatsapp;if(typeof s.commission==='number')CONFIG.commission=s.commission;if(typeof s.backPrint==='number')CONFIG.backPrint=s.backPrint;if(s.discounts)CONFIG.discounts=s.discounts;CONFIG.products.forEach(p=>{if(s.prices&&s.prices[p.id])p.price=s.prices[p.id]});buildOpts();buildShop();shareLabel();draw()}catch(e){}}
+function shareLabel(){$('#share').textContent=tr('share').replace('{c}',num(CONFIG.commission))}
+/* modal */
+const mo=$('#mo'),mc=$('#mc');
+function modal(html){mc.innerHTML=html+`<button class="x" aria-label="close" id="mx">×</button>`;mo.hidden=false;$('#mx').onclick=closeModal;return mc}
+function closeModal(){mo.hidden=true;mc.innerHTML=''}
+mo.addEventListener('pointerdown',e=>{if(e.target===mo)closeModal()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!mo.hidden)closeModal()});
+const digits=s=>String(s).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[^\d+]/g,'');
+function validPhone(p){const d=digits(p).replace(/^\+/,'').replace(/^00/,'');return/^(01\d{9}|201\d{9}|1\d{9}|\d{10,15})$/.test(d)}
+function hasDesign(){return allObjs().length>0}
+function orderView(vals={}){const c=calc();const m=modal(`<h3>${tr('ord_t')}</h3><p class="s"></p>
+ <div class="sum"><span>${c.p.name[lang]} · ${S.size} × ${num(S.qty)}</span><b>${money(c.total)}</b></div>
+ <label>${tr('f_name')}</label><input id="o_n" autocomplete="name">
+ <label>${tr('f_phone')}</label><input id="o_p" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx">
+ <label>${tr('f_city')}</label><input id="o_c" autocomplete="address-level2">
+ <label>${tr('f_addr')}</label><input id="o_a" autocomplete="street-address">
+ <label>${tr('f_notes')}</label><textarea id="o_t" rows="2"></textarea>
+ <div class="er" id="o_e"></div><button class="btn acc" id="o_go">${tr('submit')}</button>`);
+ $('#o_n').value=vals.n||localStorage.getItem('tk_cn')||'';$('#o_p').value=vals.p||localStorage.getItem('tk_cp')||'';$('#o_c').value=vals.c||'';$('#o_a').value=vals.a||'';$('#o_t').value=vals.t||'';
+ $('#o_go').onclick=()=>sendOrder()}
+async function sendOrder(){const v={n:$('#o_n').value.trim(),p:$('#o_p').value.trim(),c:$('#o_c').value.trim(),a:$('#o_a').value.trim(),t:$('#o_t').value.trim()};const er=$('#o_e');
+ if(v.n.length<2){er.textContent=tr('bad_name');$('#o_n').focus();return}if(!validPhone(v.p)){er.textContent=tr('bad_phone');$('#o_p').focus();return}
+ localStorage.setItem('tk_cn',v.n);localStorage.setItem('tk_cp',v.p);
+ const go=$('#o_go');go.disabled=true;go.innerHTML='<span class="spin"></span>';let designFailed=false,designId='';
+ try{designId=await ensureDesign()}catch(e){designFailed=true}
+ const payload={name:v.n,phone:v.p,city:v.c,address:v.a,notes:v.t,product:S.product,color:S.color,size:S.size,qty:S.qty,hasBack:S.objs.back.length>0,designId,refDesignId:(S.refId&&S.loadedCanon&&canon()===S.loadedCanon)?S.refId:'',designerCode:designer().code,lang};
+ let res=null,lastErr=null;for(let i=0;i<3&&!res;i++){try{res=await post('/api/order',payload)}catch(e){lastErr=e;if(/^(name|phone|item)$/.test(e.message))break;await sleep(700*(i+1))}}
+ if(res)return okView(res,designFailed);
+ if(lastErr&&lastErr.message==='phone'){go.disabled=false;go.textContent=tr('submit');er.textContent=tr('bad_phone');return}
+ errView(v)}
+function okView(r,designFailed){modal(`<div class="big"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="#18c964" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg></div><h3 style="text-align:center">${tr('ok_t')}</h3><p class="s" style="text-align:center">${tr('ok_p')}</p><div class="oid">${r.id}</div><p class="tx">${tr('ok_s')}</p>${designFailed?`<p class="tx" style="color:#ffb86b">${tr('ok_dl')}</p>`:''}
+ <button class="btn wa" id="k_wa">${tr('ok_wa')}</button>${designFailed?`<button class="btn ghost" id="k_dl" style="background:#202026;color:#fff;box-shadow:none">${lang==='ar'?'نزّل صورة التصميم':'Download mockup'}</button>`:''}<button class="btn ghost" id="k_c" style="background:#202026;color:#fff;box-shadow:none">${tr('close')}</button>`);
+ $('#k_wa').onclick=()=>waDirect([lang==='ar'?`رقم الطلب: ${r.id}`:`Order ID: ${r.id}`]);$('#k_c').onclick=closeModal;if(designFailed)$('#k_dl').onclick=download}
+function errView(v){modal(`<div class="big"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="#ffb84d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg></div><h3 style="text-align:center">${tr('err_t')}</h3><p class="tx">${tr('err_s')}</p>
+ <button class="btn wa" id="e_wa">${tr('err_wa')}</button><button class="btn ghost" id="e_r" style="background:#202026;color:#fff;box-shadow:none">${tr('retry')}</button>`);
+ const extra=lang==='ar'?[`الاسم: ${v.n}`,`الموبايل: ${v.p}`,v.c&&`المدينة: ${v.c}`,v.a&&`العنوان: ${v.a}`,v.t&&`ملاحظات: ${v.t}`].filter(Boolean):[`Name: ${v.n}`,`Phone: ${v.p}`,v.c&&`City: ${v.c}`,v.a&&`Address: ${v.a}`,v.t&&`Notes: ${v.t}`].filter(Boolean);
+ waDirect(extra);$('#e_wa').onclick=()=>waDirect(extra);$('#e_r').onclick=()=>{orderView(v)}}
+$('#order').onclick=()=>{if(!hasDesign()){toast(tr('need_design'));return}orderView()};
+/* share */
+function shareView(){if(!hasDesign()){toast(tr('need_design'));return}const dz=designer();
+ modal(`<h3>${tr('sh_t')} ${num(CONFIG.commission)}%</h3><p class="s">${tr('sh_p').replace('{c}',num(CONFIG.commission))}</p>
+ <label>${tr('sh_name')}</label><input id="s_n" maxlength="40"><label>${tr('sh_phone')}</label><input id="s_p" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">
+ <div class="er" id="s_e"></div><button class="btn acc" id="s_go">${tr('sh_make')}</button>`);
+ $('#s_n').value=dz.name;$('#s_p').value=dz.phone;
+ $('#s_go').onclick=async()=>{const n=$('#s_n').value.trim(),p=$('#s_p').value.trim();if(p&&!validPhone(p)){$('#s_e').textContent=tr('bad_phone');return}
+  localStorage.setItem('tk_name',n);localStorage.setItem('tk_phone',p);const b=$('#s_go');b.disabled=true;b.innerHTML='<span class="spin"></span>';
+  try{const id=await ensureDesign();const link=location.origin+'/?d='+id;
+   modal(`<div class="big"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="#ff4d1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div><h3 style="text-align:center">${tr('sh_done')}</h3><div class="lk" id="s_l">${link}</div><p class="s" style="text-align:center;font-size:13px">${tr('sh_note')}</p>
+    <button class="btn acc" id="s_cp">${tr('sh_copy')}</button><button class="btn wa" id="s_wa">${tr('sh_wa')}</button>`);
+   $('#s_cp').onclick=async()=>{try{await navigator.clipboard.writeText(link)}catch(e){const r=document.createRange();r.selectNodeContents($('#s_l'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);document.execCommand('copy')}toast(tr('sh_copied'))};
+   $('#s_wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(tr('sh_msg')+' '+link),'_blank');
+  }catch(e){b.disabled=false;b.textContent=tr('sh_make');$('#s_e').textContent=tr('sh_err')}}}
+$('#share').onclick=shareView;
 
 /* ============ site chrome ============ */
 function applyLang(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
@@ -481,7 +594,7 @@ function applyLang(){const t=T[lang];document.documentElement.lang=lang;document
  $('#faqs').innerHTML=t.q.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
  const words=lang==='ar'?['صمم','ارفع','حرّك','شوف','اطلب']:['Design','Upload','Move','Preview','Order'];
  $('#mq').innerHTML=(`<span>${words.join('</span><span class="o">✦</span><span>')}</span><span class="o">✦</span>`).repeat(8);
- buildOpts();buildShop();ui();draw()}
+ buildOpts();buildShop();ui();draw();shareLabel()}
 $('#lang').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('tk_lang',lang);applyLang()};
 function buildShop(){$('#pgrid').innerHTML=CONFIG.products.map(p=>`<div class="pc rv in" data-id="${p.id}"><canvas width="600" height="700"></canvas><h3>${p.name[lang]}</h3><p>${p.desc[lang]}</p><div class="pr"><b>${money(p.price)}</b><span class="btn" style="padding:10px 18px;font-size:14px">${T[lang].design}</span></div></div>`).join('');
  $$('#pgrid .pc').forEach((el,i)=>{const p=CONFIG.products[i],col=[CONFIG.colors[1][0],CONFIG.colors[3][0],CONFIG.colors[4][0]][i];
@@ -507,7 +620,7 @@ $('.hstage').addEventListener('pointerleave',()=>tl.style.transform='');
 addEventListener('scroll',()=>$('#nav').classList.toggle('stuck',scrollY>20),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 function observe(){$$('.rv:not(.in)').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.07+'s';io.observe(el)})}
-applyLang();observe();
+applyLang();shareLabel();observe();loadSettings();document.fonts.ready.then(()=>loadShared());
 // init without fonts ready fallback
 setTimeout(()=>{if(hi<0)commit()},1500);
 </script>
